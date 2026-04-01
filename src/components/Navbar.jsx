@@ -1,19 +1,40 @@
-import { Link } from "react-router-dom";
+
+import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 
 export const Navbar = () => {
+  const { store, dispatch } = useGlobalReducer();
 
-	return (
-		<nav className="navbar navbar-light bg-light">
-			<div className="container">
-				<Link to="/">
-					<span className="navbar-brand mb-0 h1">React Boilerplate</span>
-				</Link>
-				<div className="ml-auto">
-					<Link to="/demo">
-						<button className="btn btn-primary">Check the Context in action</button>
-					</Link>
-				</div>
-			</div>
-		</nav>
-	);
+  return (
+    <nav className="navbar bg-body-tertiary">
+      <div className="container-fluid">
+
+        <a className="navbar-brand">Star Wars</a>
+
+        <div className="dropdown">
+          <button className="btn btn-warning dropdown-toggle" data-bs-toggle="dropdown">
+            Favoritos ({store.favorites.length})
+          </button>
+
+          <ul className="dropdown-menu dropdown-menu-end">
+            {store.favorites.length === 0 ? (
+              <li className="dropdown-item">No hay favoritos</li>
+            ) : (
+              store.favorites.map((fav, index) => (
+                <li key={index} className="dropdown-item d-flex justify-content-between">
+                  {fav}
+                  <span
+                    style={{ cursor: "pointer" }}
+                    onClick={() => dispatch({ type: "removeFavorite", payload: fav })}
+                  >
+                    ❌
+                  </span>
+                </li>
+              ))
+            )}
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  );
 };
